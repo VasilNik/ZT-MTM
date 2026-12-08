@@ -3,8 +3,6 @@
 	import { catalog, targetLevels, visibleCriteria } from "../lib/catalog";
 	import {
 		assessment,
-		setProfile,
-		setBranche,
 		setFilter,
 		setTargetLevel,
 	} from "../lib/stores/assessment.svelte";
@@ -14,10 +12,6 @@
 	const total = $derived(relevant.length);
 	const answeredCount = $derived(
 		relevant.filter((c) => assessment.answers[c.id] !== undefined).length,
-	);
-	const selectedBranche = $derived(
-		catalog.branche.options.find((b) => b.name === assessment.branche) ??
-			null,
 	);
 </script>
 
@@ -30,11 +24,12 @@
 		<p class="step">Schritt 1 von 4 | Einrichtung</p>
 		<h1>Zero-Trust-Reifegrad Ihres Unternehmens bestimmen</h1>
 		<p class="lead">
-			Beantworten Sie ein kurzes Profil und die Filterfragen. Danach
-			bewerten Sie bis zu
-			{catalog.criteria.length} Kriterien in {catalog.areas.length} Bereichen
-			und erhalten Ihren Reifegrad samt Transformationspfad.
+				Beantworten Sie die Filterfragen und wählen Sie Ihren Ziel-Reifegrad.
+				Danach bewerten Sie bis zu {catalog.criteria.length} Kriterien in
+				{catalog.areas.length} Bereichen und erhalten Ihren Reifegrad samt
+				Transformationspfad.
 		</p>
+		<p class="duration">Ausfülldauer: ca. 25–30 Minuten</p>
 
 		<div class="progress">
 			<div class="progress-head">
@@ -48,55 +43,6 @@
 				></div>
 			</div>
 		</div>
-
-		<section class="card">
-			<h2>Profil</h2>
-			<p class="hint">
-				Kurzer Kontext zu Ihrem Unternehmen. Beeinflusst später den
-				Ziel-Vorschlag und die Empfehlungen.
-			</p>
-			{#each catalog.profile as pq (pq.id)}
-				<div class="field">
-					<p class="q">{pq.question}</p>
-					<div class="opts">
-						{#each pq.options as opt (opt)}
-							<button
-								type="button"
-								class="opt"
-								class:selected={assessment.profile[pq.id] ===
-									opt}
-								onclick={() => setProfile(pq.id, opt)}
-								>{opt}</button
-							>
-						{/each}
-					</div>
-				</div>
-			{/each}
-		</section>
-
-		<section class="card">
-			<h2>Branche</h2>
-			<p class="hint">
-				{catalog.branche.question} Nur zur Information — zeigt typische Risiken,
-				ändert die Bewertung nicht.
-			</p>
-			<select
-				class="select"
-				value={assessment.branche ?? ""}
-				onchange={(e) => setBranche(e.currentTarget.value)}
-			>
-				<option value="" disabled>Bitte wählen …</option>
-				{#each catalog.branche.options as b (b.name)}
-					<option value={b.name}>{b.name}</option>
-				{/each}
-			</select>
-			{#if selectedBranche?.risks}
-				<div class="info">
-					<strong>Typische Risiken:</strong>
-					{selectedBranche.risks}
-				</div>
-			{/if}
-		</section>
 
 		<section class="card">
 			<h2>Filterfragen</h2>
@@ -180,7 +126,12 @@
 		max-width: 640px;
 		margin: 0 0 24px;
 	}
-
+	.duration {
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--muted);
+		margin: -12px 0 24px;
+	}
 	.progress {
 		margin-bottom: 24px;
 	}
@@ -220,66 +171,6 @@
 		color: var(--muted);
 		margin: 0 0 18px;
 	}
-
-	.field {
-		margin-bottom: 20px;
-	}
-	.field:last-child {
-		margin-bottom: 0;
-	}
-	.q {
-		font-size: 15px;
-		font-weight: 600;
-		margin: 0 0 10px;
-	}
-	.opts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-	.opt {
-		border: 1px solid var(--border);
-		background: var(--surface);
-		border-radius: var(--radius);
-		padding: 9px 14px;
-		font-size: 14px;
-		font-family: inherit;
-		color: var(--ink);
-		cursor: pointer;
-	}
-	.opt:hover {
-		border-color: #c7d0dc;
-	}
-	.opt.selected {
-		border: 2px solid var(--primary);
-		background: var(--primary-soft);
-		color: var(--primary);
-		font-weight: 600;
-		padding: 8px 13px;
-	}
-
-	.select {
-		width: 100%;
-		padding: 12px 14px;
-		font-size: 15px;
-		font-family: inherit;
-		color: var(--ink);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		cursor: pointer;
-	}
-	.info {
-		margin-top: 14px;
-		font-size: 14px;
-		line-height: 1.5;
-		background: var(--teal-soft);
-		border: 1px solid #cde6df;
-		border-radius: var(--radius);
-		padding: 14px 16px;
-		color: #1a3b35;
-	}
-
 	.filter-row {
 		display: flex;
 		align-items: center;

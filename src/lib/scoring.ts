@@ -106,7 +106,6 @@ export function computeResult(
 	const weightedGap = answered.reduce((s, r) => s + r.priority, 0);
 	const weightedMax = answered.reduce((s, r) => s + r.criterion.weight * targetLevel, 0);
 	const goalAttainment = weightedMax ? 1 - weightedGap / weightedMax : null;
-	console.log('weightedGap', weightedGap, 'weightedMax', weightedMax, 'goalAttainment', goalAttainment);
 
 	return {
 		targetLevel,

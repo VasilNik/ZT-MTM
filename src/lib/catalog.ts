@@ -16,26 +16,6 @@ export interface Area {
 
 export type SocioTechnical = 'technical' | 'organizational' | 'human';
 
-export interface ProfileQuestion {
-	id: string;
-	question: string;
-	effect: string | null;
-	options: string[];
-}
-
-export interface BrancheOption {
-	name: string;
-	risks: string | null;
-	typicalFilters: string | null;
-}
-
-export interface Branche {
-	id: string;
-	question: string;
-	note: string | null;
-	options: BrancheOption[];
-}
-
 export interface FilterQuestion {
 	id: string;
 	question: string;
@@ -67,8 +47,6 @@ export interface Criterion {
 export interface Catalog {
 	model: { name: string; abbrev?: string; version: string; sourceLanguage?: string };
 	maturityLevels: MaturityLevel[];
-	profile: ProfileQuestion[];
-	branche: Branche;
 	filterQuestions: FilterQuestion[];
 	areas: Area[];
 	criteria: Criterion[];
