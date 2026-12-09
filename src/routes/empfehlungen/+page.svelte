@@ -4,6 +4,7 @@
     import { assessment } from "../../lib/stores/assessment.svelte";
     import { computeResult } from "../../lib/scoring";
     import AppHeader from "../../lib/components/AppHeader.svelte";
+    import { downloadReport } from "../../lib/report";
 
     const result = $derived(
         computeResult(
@@ -12,6 +13,16 @@
             assessment.answers,
         ),
     );
+
+    let generating = $state(false);
+    async function handleReport() {
+        generating = true;
+        try {
+            await downloadReport(result);
+        } finally {
+            generating = false;
+        }
+    }
 
     function areaLabel(id: string) {
         return catalog.areas.find((a) => a.id === id)?.label ?? id;
@@ -34,9 +45,14 @@
     <main>
         <div class="actions">
             <a href={resolve("/results")} class="btn-ghost">← Zur Auswertung</a>
-            <button type="button" class="act" onclick={() => window.print()}
-                >Report generieren</button
+            <button
+                type="button"
+                class="act"
+                onclick={handleReport}
+                disabled={generating}
             >
+                {generating ? "PDF wird erstellt…" : "Report generieren"}
+            </button>
         </div>
 
         <p class="step">Schritt 4 von 4 | Handlungsempfehlungen</p>
